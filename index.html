@@ -1,15 +1,49 @@
 <!doctype html>
-<html lang="aeb-Latn">
+<html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>StudyFlow</title>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="StudyFlow — organise tes études, concentre-toi et suis tes progrès.">
+  <title>StudyFlow — Ultimate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<nav id="nav"></nav>
-<main id="m"></main>
-<script src="app.js"></script>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" aria-label="StudyFlow accueil"><span class="brand-mark">S</span><span>Study<span class="brand-accent">Flow</span><small>YOUR STUDY SPACE</small></span></a>
+    <div class="profile-mini" id="profileMini"></div>
+    <div class="nav-label">WORKSPACE</div>
+    <nav id="nav">
+      <button data-view="dashboard" class="nav-item active"><span>▦</span> Dashboard</button>
+      <button data-view="tasks" class="nav-item"><span>✓</span> Mes tâches</button>
+      <button data-view="subjects" class="nav-item"><span>▤</span> Matières</button>
+      <button data-view="calendar" class="nav-item"><span>▦</span> Calendrier</button>
+      <button data-view="timer" class="nav-item"><span>◷</span> Focus timer</button>
+      <button data-view="grades" class="nav-item"><span>▥</span> Mes notes</button>
+      <button data-view="notes" class="nav-item"><span>▧</span> Notes</button>
+      <button data-view="stats" class="nav-item"><span>↗</span> Statistiques</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <button data-view="profile" class="nav-item"><span>⚙</span> Profil & réglages</button>
+      <button id="themeToggle" class="nav-item"><span>◐</span> Changer le thème</button>
+      <div class="sidebar-foot">StudyFlow <span>v2.0 · Ultimate</span></div>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-menu icon-btn" id="mobileMenu" aria-label="Menu">☰</button>
+      <div><div class="eyebrow" id="todayLabel"></div><div class="top-title" id="pageTitle">Dashboard</div></div>
+      <div class="top-actions"><button class="icon-btn" id="exportBtn" title="Exporter mes données">⇩</button><button class="avatar" id="topAvatar" data-view="profile">D</button></div>
+    </header>
+    <section id="app" class="page-content" aria-live="polite"></section>
+    <footer class="footer">Made for better learning <span>✦</span> StudyFlow</footer>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <input type="file" id="importFile" accept="application/json" hidden>
+  <script src="app.js"></script>
 </body>
 </html>
